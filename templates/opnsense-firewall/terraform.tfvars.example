@@ -1,0 +1,45 @@
+# ---------------------------------------------------------------------------
+# terraform.tfvars.example
+# ---------------------------------------------------------------------------
+# Copy this file to terraform.tfvars and edit the values, OR leave the auth
+# values out entirely and export them as environment variables (recommended
+# for secrets — see README.md). All placeholders below are FAKE.
+#
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# DO NOT commit terraform.tfvars if it contains your real API secret.
+# ---------------------------------------------------------------------------
+
+# ----- Authentication ------------------------------------------------------
+# PREFERRED: leave these commented out and use environment variables instead:
+#   export OPNSENSE_URI="https://opnsense.example.com"
+#   export OPNSENSE_API_KEY="..."
+#   export OPNSENSE_API_SECRET="..."
+#   export OPNSENSE_ALLOW_INSECURE="false"
+#
+# If you must put them in a file, here is the shape (values are FAKE):
+opn_uri = "https://opnsense.example.com"
+
+# Never paste a real key/secret here. Use CHANGE_ME and supply the real values
+# via the environment variables above.
+opn_api_key    = "CHANGE_ME"
+opn_api_secret = "CHANGE_ME"
+
+# Skip TLS verification — set to true ONLY in a lab with a self-signed TLS cert.
+# Leave this commented out to fall back to the OPNSENSE_ALLOW_INSECURE env var
+# (the variable defaults to null, which enables that fallback). Uncomment and
+# set true/false here only if you want to pin the value in this file.
+# opn_allow_insecure = false
+
+# ----- Firewall policy -----------------------------------------------------
+
+# Internal OPNsense interface names (NOT the human descriptions).
+lan_interface = "lan"
+wan_interface = "wan"
+
+# Trusted admin host or network, in CIDR notation.
+# Single host example: "192.0.2.10/32"   Subnet example: "192.0.2.0/24"
+admin_source = "192.0.2.10/32"
+
+# Management ports the admin source may reach on the firewall.
+admin_ports = ["22", "443"]

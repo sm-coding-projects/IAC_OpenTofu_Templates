@@ -1,0 +1,48 @@
+# terraform.tfvars.example
+# Copy this file to terraform.tfvars and edit the values for YOUR router.
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# All values below are FAKE placeholders using documentation IP ranges
+# (192.0.2.0/24, RFC 5737) and example hostnames. Replace them.
+#
+# SECRETS: do NOT put your real password in this file. Leave ros_password unset
+# here and export it instead:
+#   export ROS_HOSTURL="https://192.0.2.1"
+#   export ROS_USERNAME="admin"
+#   export ROS_PASSWORD="your-real-password"
+#   export ROS_INSECURE="true"          # if the router uses a self-signed cert
+# Any variable left out of this file falls back to its ROS_* environment variable.
+
+# ---- Connection (prefer env vars for these; shown here only for reference) ----
+ros_hosturl = "https://192.0.2.1" # router REST URL (https / www-ssl service)
+ros_username = "admin"
+# ros_password is intentionally omitted - set ROS_PASSWORD in your environment.
+
+# Set to true if the router presents the default SELF-SIGNED TLS certificate.
+# With a self-signed cert and insecure = false, `tofu apply` fails on cert
+# verification. Set true to skip verification, OR provide ros_ca_certificate.
+ros_insecure = true
+
+# Optional CA cert to verify the router's TLS cert (leave commented to skip):
+# ros_ca_certificate = "/path/to/router-ca.pem"
+
+# ---- Interfaces ----
+wan_interface   = "ether1"                    # uplink / internet-facing port
+lan_ports       = ["ether2", "ether3", "ether4"] # ports to switch together as LAN
+lan_bridge_name = "bridge-lan"
+
+# ---- WAN uplink ----
+# true (default): run a DHCP client on wan_interface to get a public IP + default
+# route. Set false if WAN addressing is provisioned elsewhere (static/PPPoE/etc.).
+manage_wan_dhcp = true
+
+# ---- Addressing (documentation range 192.0.2.0/24) ----
+lan_gateway_cidr = "192.0.2.1/24" # router's LAN IP + prefix (gateway for clients)
+
+# ---- DHCP ----
+dhcp_pool_ranges = "192.0.2.10-192.0.2.254" # must sit inside lan_gateway_cidr's subnet
+dhcp_lease_time  = "1h"
+
+# ---- DNS ----
+dns_servers      = ["1.1.1.1", "9.9.9.9"] # upstream resolvers handed to clients
+allow_remote_dns = false                  # true = router answers DNS for the LAN

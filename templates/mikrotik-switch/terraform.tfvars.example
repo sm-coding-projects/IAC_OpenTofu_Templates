@@ -1,0 +1,46 @@
+# terraform.tfvars.example
+# -----------------------------------------------------------------------------
+# Copy this file to terraform.tfvars and edit the values for your switch.
+#
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# SECRETS: the safest option is to NOT put credentials here at all. Leave the
+# ros_* auth values commented out and export them as environment variables
+# instead (the provider reads ROS_HOSTURL / ROS_USERNAME / ROS_PASSWORD /
+# ROS_INSECURE automatically):
+#
+#   export ROS_HOSTURL="https://192.0.2.1"
+#   export ROS_USERNAME="admin"
+#   export ROS_PASSWORD="CHANGE_ME"
+#   export ROS_INSECURE="true"   # only for the default self-signed RouterOS cert
+#
+# All IPs/hostnames below are documentation-range placeholders. CHANGE THEM.
+# -----------------------------------------------------------------------------
+
+# --- Authentication (prefer the ROS_* env vars above; uncomment to override) --
+# ros_hosturl  = "https://192.0.2.1" # your switch REST API URL (192.0.2.0/24 is a fake doc range)
+# ros_username = "admin"
+# ros_password = "CHANGE_ME"         # better: export ROS_PASSWORD instead
+# ros_insecure = true                # skip TLS verify for the self-signed cert
+
+# --- Bridge ------------------------------------------------------------------
+bridge_name           = "bridge1"
+enable_vlan_filtering = false # leave false for first apply; set true only after verifying the mgmt path (see README)
+
+# --- VLAN ids ----------------------------------------------------------------
+management_vlan_id     = 99 # VLAN you manage the switch on (bridge is tagged here)
+data_vlan_id           = 10 # regular workstation/client VLAN
+voice_or_guest_vlan_id = 20 # phones or guests, kept separate from data
+
+# --- Ports -------------------------------------------------------------------
+# Access ports: interface => untagged access VLAN id. Each id must match one of
+# the VLAN id variables above.
+access_ports = {
+  "ether2" = 10
+  "ether3" = 10
+  "ether4" = 20
+}
+
+# Trunk/uplink ports carry every VLAN tagged. Do NOT also list these in
+# access_ports.
+trunk_ports = ["ether1"]

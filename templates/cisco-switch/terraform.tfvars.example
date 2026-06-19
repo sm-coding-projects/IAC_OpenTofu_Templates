@@ -1,0 +1,35 @@
+# terraform.tfvars.example
+# ---------------------------------------------------------------------------
+# Copy this file to terraform.tfvars and replace the placeholder values.
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# SECRETS: do NOT put your password in this file. Leave iosxe_password unset
+# here and export it as an environment variable instead (see README.md):
+#   export IOSXE_PASSWORD='your-real-password'
+# Any auth value left out of terraform.tfvars falls back to its IOSXE_* env var.
+# ---------------------------------------------------------------------------
+
+# --- Connection / authentication -------------------------------------------
+iosxe_url      = "https://switch.example.com" # RESTCONF endpoint of your switch.
+iosxe_username = "admin"                      # Privilege-15 local user.
+# iosxe_password = "CHANGE_ME"                # Prefer: export IOSXE_PASSWORD=...
+iosxe_insecure = true # true while the switch uses its self-signed cert.
+
+# --- Interface family -------------------------------------------------------
+interface_type = "GigabitEthernet" # Family for the ports configured below.
+
+# --- Data VLAN --------------------------------------------------------------
+data_vlan_id   = 10
+data_vlan_name = "DATA"
+
+# --- Voice / Guest VLAN -----------------------------------------------------
+voice_vlan_id   = 20
+voice_vlan_name = "VOICE"
+
+# --- Access interface (end devices) -----------------------------------------
+access_interface = "GigabitEthernet1/0/1"
+access_vlan      = 10
+
+# --- Trunk interface (uplink) -----------------------------------------------
+trunk_interface     = "GigabitEthernet1/0/24"
+trunk_allowed_vlans = "10,20"
