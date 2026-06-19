@@ -58,7 +58,12 @@ IAC_OpenTofu/
 │   ├── opnsense-firewall/            # Firewall rules, aliases, and NAT on an OPNsense appliance.
 │   ├── mikrotik-router/              # Interfaces, DHCP server, NAT, firewall, and DNS on RouterOS.
 │   ├── mikrotik-switch/              # Bridge VLAN filtering, VLANs, and port config on RouterOS.
-│   └── cisco-switch/                 # IOS-XE VLANs and interface configuration.
+│   ├── cisco-switch/                 # IOS-XE VLANs and interface configuration.
+│   ├── paloalto-panos/              # PAN-OS NGFW zones, objects, security & NAT policy (panos v2).
+│   ├── fortinet-fortigate/          # FortiGate policies, objects, VIP/DNAT, routes (FortiOS REST API).
+│   └── cisco-firepower-fmc/         # Cisco FTD access control & NAT via FMC/cdFMC, with deploy.
+├── docs/
+│   └── enterprise-firewalls.md       # Shared operational guide for the enterprise NGFW templates.
 └── examples/
     └── proxmox-vm-using-module/      # End-to-end example that consumes modules/proxmox-vm.
 ```
@@ -348,6 +353,17 @@ block in `providers.tf`. Example (commented out — uncomment and fill in to use
 | `mikrotik-router`   | Interfaces, DHCP server, NAT, firewall, DNS                              | `terraform-routeros/routeros`  | [templates/mikrotik-router/README.md](templates/mikrotik-router/README.md) |
 | `mikrotik-switch`   | Bridge VLAN filtering, VLANs, port config                                | `terraform-routeros/routeros`  | [templates/mikrotik-switch/README.md](templates/mikrotik-switch/README.md) |
 | `cisco-switch`      | IOS-XE VLANs + interface configuration                                    | `CiscoDevNet/iosxe`            | [templates/cisco-switch/README.md](templates/cisco-switch/README.md) |
+| `paloalto-panos`    | PAN-OS NGFW zones, address/service objects, ordered security & NAT policy  | `PaloAltoNetworks/panos` (v2)  | [templates/paloalto-panos/README.md](templates/paloalto-panos/README.md) |
+| `fortinet-fortigate` | FortiGate firewall policies, objects, VIP/DNAT, static routes (REST API)  | `fortinetdev/fortios`          | [templates/fortinet-fortigate/README.md](templates/fortinet-fortigate/README.md) |
+| `cisco-firepower-fmc` | Cisco FTD objects, access control policy & rules, FMC deploy             | `CiscoDevNet/fmc` (v2)         | [templates/cisco-firepower-fmc/README.md](templates/cisco-firepower-fmc/README.md) |
+
+> ⚠️ **Enterprise NGFW templates** (`paloalto-panos`, `fortinet-fortigate`,
+> `cisco-firepower-fmc`) are production/advanced. They use a staging→activation
+> model (PAN-OS commit, FortiOS direct REST apply, FMC deploy) with
+> order-sensitive, first-match rules. **Read the
+> [enterprise firewall operations guide](docs/enterprise-firewalls.md) first** —
+> it covers commit/deploy semantics, rule ordering, lockout safety,
+> least-privilege API access, brownfield import, and state sensitivity.
 
 In addition:
 
