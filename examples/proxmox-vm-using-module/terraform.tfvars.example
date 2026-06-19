@@ -1,0 +1,54 @@
+# terraform.tfvars.example
+#
+# Copy this file to terraform.tfvars and replace every placeholder with your
+# real values:
+#     cp terraform.tfvars.example terraform.tfvars
+#
+# DO NOT put your API token in this file. Leave pve_api_token unset here and
+# export it as an environment variable instead (see README.md):
+#     export PROXMOX_VE_API_TOKEN='user@pve!mytoken=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+#
+# All IPs below use the RFC 5737 documentation range 192.0.2.0/24 — replace
+# them with addresses from your own network.
+
+# --- Provider auth ----------------------------------------------------------
+# Endpoint can also be supplied via PROXMOX_VE_ENDPOINT instead of here.
+pve_endpoint = "https://pve.example.com:8006/"
+
+# api_token: prefer the PROXMOX_VE_API_TOKEN env var. If you must set it here,
+# uncomment the next line and use a REAL token (keep this file out of git!).
+# pve_api_token = "CHANGE_ME@pve!example=00000000-0000-0000-0000-000000000000"
+
+# true for self-signed Proxmox certs (typical homelab); false in production.
+pve_insecure = true
+
+# --- Shared settings --------------------------------------------------------
+node_name   = "pve"  # the Proxmox node hosting the VMs
+template_id = 9000   # vm_id of your cloud-init template to clone from
+
+# SSH public key(s) injected into every VM via cloud-init. Replace with yours.
+ssh_public_keys = [
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICHANGE_ME_REPLACE_WITH_YOUR_PUBLIC_KEY you@example.com",
+]
+
+# --- Per-VM definitions -----------------------------------------------------
+# The map key is the VM name. Omit any field to inherit the module default.
+vms = {
+  # A small web VM on DHCP.
+  "web-01" = {
+    cores  = 2
+    memory = 2048
+    tags   = ["web", "opentofu"]
+  }
+
+  # A larger DB VM with a static IP (gateway is required for static IPs).
+  "db-01" = {
+    cores        = 4
+    memory       = 4096
+    disk_size    = 40
+    ipv4_address = "192.0.2.50/24"
+    ipv4_gateway = "192.0.2.1"
+    vlan_id      = 20
+    tags         = ["db", "opentofu"]
+  }
+}

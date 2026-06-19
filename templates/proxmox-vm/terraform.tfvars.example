@@ -1,0 +1,69 @@
+# =============================================================================
+# terraform.tfvars.example
+# -----------------------------------------------------------------------------
+# Copy this file to terraform.tfvars and replace every CHANGE_ME / example value
+# with your own. All values shown here are FAKE placeholders.
+#
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# TIP: prefer NOT to put secrets in this file. Leave pve_endpoint /
+# pve_api_token commented out below and export them as environment variables
+# instead (see README.md). Anything you do put here, keep out of git.
+# =============================================================================
+
+# ----- Proxmox connection (better supplied via PROXMOX_VE_* env vars) --------
+# pve_endpoint  = "https://pve.example.com:8006/"
+# pve_api_token = "tofu@pve!mytoken=CHANGE_ME-0000-0000-0000-000000000000"
+
+# Set to true ONLY for a homelab node using a self-signed TLS certificate.
+pve_insecure = false
+
+# SSH username the provider uses to reach the node (for clone/disk operations).
+pve_ssh_username = "root"
+
+# ----- VM identity & placement ----------------------------------------------
+vm_name     = "tofu-vm-01"  # becomes the VM's name/hostname
+node_name   = "pve"         # Proxmox node name as shown in the web UI
+template_id = 9000          # VM ID of your cloud-init template to clone
+# vm_id     = 120           # uncomment to pin an ID; otherwise auto-assigned
+
+# ----- CPU & memory ----------------------------------------------------------
+cores    = 2
+sockets  = 1
+cpu_type = "x86-64-v2-AES"  # or "host" for best performance on a single node
+memory   = 2048             # megabytes
+
+# ----- Disk ------------------------------------------------------------------
+disk_size      = 20           # gigabytes (>= the template disk size)
+datastore_id   = "local-lvm"  # Proxmox storage for the disk + cloud-init drive
+disk_interface = "scsi0"
+
+# ----- Networking ------------------------------------------------------------
+network_bridge = "vmbr0"
+# vlan_id      = 20           # uncomment for a tagged VLAN; omit for untagged
+
+# Use "dhcp" for automatic addressing, or a static CIDR + gateway:
+ipv4_address = "dhcp"
+# ipv4_address = "192.0.2.50/24"
+# ipv4_gateway = "192.0.2.1"
+
+# DNS servers pushed to the guest (leave empty to inherit from DHCP/node):
+dns_servers = []
+# dns_servers = ["192.0.2.53", "198.51.100.53"]
+
+# ----- cloud-init guest user -------------------------------------------------
+ci_username = "tofu"
+
+# Replace with YOUR real public key line(s). `cat ~/.ssh/id_ed25519.pub`
+ci_ssh_public_keys = [
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAExampleKeyReplaceThisCHANGE_ME user@host",
+]
+
+# Optional password login. Leave commented for SSH-key-only (recommended).
+# ci_password = "CHANGE_ME"
+
+# ----- Metadata & lifecycle --------------------------------------------------
+tags          = ["opentofu", "linux"]
+agent_enabled = true
+started       = true
+start_on_boot = true

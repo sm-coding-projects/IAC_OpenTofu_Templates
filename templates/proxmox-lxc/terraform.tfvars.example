@@ -1,0 +1,68 @@
+# terraform.tfvars.example
+# -----------------------------------------------------------------------------
+# Copy this file to terraform.tfvars and replace the placeholders with your
+# real values:
+#     cp terraform.tfvars.example terraform.tfvars
+#
+# SECRETS: Do NOT put proxmox_api_token (or a real root_password) in this file
+# if you can avoid it. Prefer environment variables instead:
+#     export PROXMOX_VE_ENDPOINT="https://pve.example.com:8006/"
+#     export PROXMOX_VE_API_TOKEN="terraform@pve!opentofu=CHANGE_ME-0000-0000-0000-000000000000"
+#     export PROXMOX_VE_INSECURE="true"
+# Variables left commented out below fall back to those env vars.
+# -----------------------------------------------------------------------------
+
+# --- Provider / auth (prefer env vars; leave commented to use them) ----------
+# proxmox_endpoint  = "https://pve.example.com:8006/"
+# proxmox_api_token = "terraform@pve!opentofu=CHANGE_ME-0000-0000-0000-000000000000"
+# proxmox_insecure  = true
+
+# --- Placement ----------------------------------------------------------------
+node_name = "pve" # Name of your Proxmox node as shown in the web UI.
+vm_id     = 110   # Set to null to let Proxmox auto-assign the next free CTID.
+
+# --- Identity -----------------------------------------------------------------
+hostname    = "lxc-demo"
+description = "Demo LXC container managed by OpenTofu"
+tags        = ["opentofu", "homelab"]
+
+# --- Operating system ---------------------------------------------------------
+# The template MUST already be downloaded on the node (see README: pveam).
+template_file_id = "local:vztmpl/debian-12-standard_12.7-1_amd64.tar.zst"
+os_type          = "debian"
+
+# --- Compute ------------------------------------------------------------------
+cores  = 1
+memory = 512 # MB
+swap   = 512 # MB
+
+# --- Disk ---------------------------------------------------------------------
+disk_size    = 8 # GB
+datastore_id = "local-lvm"
+
+# --- Network ------------------------------------------------------------------
+network_bridge = "vmbr0"
+# vlan_id      = 20            # Uncomment to tag the NIC with a VLAN (1-4094).
+
+# Static example (documentation range 192.0.2.0/24):
+ipv4_address = "192.0.2.50/24"
+ipv4_gateway = "192.0.2.1"
+# For DHCP instead, use:
+# ipv4_address = "dhcp"
+# ipv4_gateway = null
+
+dns_servers = ["192.0.2.1"]
+
+# --- Credentials --------------------------------------------------------------
+# Replace with YOUR real public key(s). These are fake placeholders.
+ssh_public_keys = [
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAACHANGE_ME_FAKE_KEY_DO_NOT_USE you@example.com"
+]
+# Optional root password (>= 8 chars). Prefer SSH keys; leave null to disable.
+# root_password = "CHANGE_ME"
+
+# --- Behavior -----------------------------------------------------------------
+unprivileged  = true
+nesting       = true # Needed to run Docker/Podman inside the container.
+start_on_boot = true
+started       = true

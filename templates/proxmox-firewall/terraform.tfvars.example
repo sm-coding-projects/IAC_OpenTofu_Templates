@@ -1,0 +1,41 @@
+# ---------------------------------------------------------------------------
+# terraform.tfvars.example
+# ---------------------------------------------------------------------------
+# Copy this file to terraform.tfvars and edit the values for your setup:
+#     cp terraform.tfvars.example terraform.tfvars
+#
+# DO NOT put secrets (API token, password) in this file. Supply them via the
+# PROXMOX_VE_* environment variables instead (see README.md).
+# ---------------------------------------------------------------------------
+
+# ---- Target VM (REQUIRED, no defaults) ----
+node_name = "pve" # Proxmox node hosting the VM to protect
+vm_id     = 100    # Numeric ID of the VM to protect
+
+# ---- Trusted management source (REQUIRED, no default) ----
+# Use a /32 for a single admin workstation. SSH + ping are allowed from here.
+admin_source_cidr = "192.0.2.10/32" # CHANGE_ME to YOUR real admin IP
+
+# ---- Network definitions (optional, shown with example overrides) ----
+lan_cidr = "192.0.2.0/24" # Your trusted LAN range
+ssh_port = 22             # SSH port on the protected VM
+
+# ---- Cluster firewall behaviour (optional) ----
+enable_cluster_firewall = true     # Master on/off switch
+default_input_policy     = "DROP"   # Secure default: deny inbound unless allowed
+default_output_policy    = "ACCEPT" # Allow guests to talk out
+
+# ---- TLS (optional) ----
+# Leave this commented out so the PROXMOX_VE_INSECURE env var is honored.
+# Set true ONLY for homelabs with a self-signed Proxmox certificate.
+# pve_insecure = true
+
+# ---------------------------------------------------------------------------
+# AUTH (secrets) -- leave these COMMENTED OUT and use environment variables.
+# They are listed here only so you know they exist. If you uncomment them,
+# DO NOT commit terraform.tfvars to git.
+# ---------------------------------------------------------------------------
+# pve_endpoint  = "https://pve.example.com:8006/"
+# pve_api_token = "terraform@pve!mytoken=CHANGE_ME-00000000-0000-0000-0000-000000000000"
+# pve_username  = "terraform@pve"
+# pve_password  = "CHANGE_ME"
