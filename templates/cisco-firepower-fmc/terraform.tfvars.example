@@ -1,0 +1,60 @@
+# ---------------------------------------------------------------------------
+# terraform.tfvars.example
+# ---------------------------------------------------------------------------
+# Copy this file to terraform.tfvars and edit the values for your setup:
+#     cp terraform.tfvars.example terraform.tfvars
+#
+# DO NOT put secrets (password, token) in this file. Supply them via the
+# FMC_* environment variables instead (see README.md).
+# ---------------------------------------------------------------------------
+
+# ---- Managed FTD device (REQUIRED, no default) ----
+# Must already be ONBOARDED to FMC. Use the device name as shown in FMC under
+# Devices > Device Management.
+device_name = "FTD-Edge-01" # CHANGE_ME to your device's name in FMC
+
+# ---- Security zones (must already exist in FMC) ----
+# These are zone NAMES (not UUIDs); the template resolves their IDs for you.
+inside_zone_name  = "inside_zone"  # CHANGE_ME to your inside zone name
+outside_zone_name = "outside_zone" # CHANGE_ME to your outside zone name
+dmz_zone_name     = "dmz_zone"     # CHANGE_ME to your DMZ zone name
+
+# ---- Network / host objects to create (documentation IPs shown) ----
+inside_subnet_cidr = "192.0.2.0/24"    # Inside/trusted subnet
+dmz_subnet_cidr    = "198.51.100.0/24" # DMZ subnet
+dmz_server_ip      = "198.51.100.10"   # DMZ application server (single host)
+
+# ---- Custom application port object ----
+app_port_protocol = "TCP" # TCP or UDP
+app_port_number   = 8443  # 1-65535
+
+# ---- Access control policy behaviour ----
+access_policy_name = "tofu-edge-acp"
+default_action     = "BLOCK" # Secure deny-by-default for unmatched traffic
+
+# ---- TLS verification ----
+# The PROVIDER DEFAULTS TO insecure (skips TLS verification). For production,
+# set this to false and present a CA-trusted certificate on the FMC.
+# Leave commented to honor the FMC_INSECURE env var instead.
+# fmc_insecure = false
+
+# ---- Deployment (opt-in) ----
+# FMC changes are INERT until deployed; a deploy briefly affects the data
+# plane. Keep false until you have reviewed `tofu plan` and the FMC preview,
+# and confirmed the access policy is ASSIGNED to the device in FMC.
+enable_deploy         = false
+deployment_note       = "Deployment initiated by OpenTofu (cisco-firepower-fmc template)"
+deploy_ignore_warning = false
+
+# ---------------------------------------------------------------------------
+# AUTH (secrets) -- leave these COMMENTED OUT and use environment variables.
+# They are listed here only so you know they exist. If you uncomment them,
+# DO NOT commit terraform.tfvars to git.
+#
+# Self-hosted FMC : url + username + password
+# cdFMC / SCC     : url + token
+# ---------------------------------------------------------------------------
+# fmc_url      = "https://fmc.example.com"
+# fmc_username = "CHANGE_ME"
+# fmc_password = "CHANGE_ME"
+# fmc_token    = "CHANGE_ME"

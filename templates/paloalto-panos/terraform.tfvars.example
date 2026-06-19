@@ -1,0 +1,65 @@
+# ---------------------------------------------------------------------------
+# terraform.tfvars.example
+# ---------------------------------------------------------------------------
+# Copy this file to terraform.tfvars and edit the values, OR leave the auth
+# values out entirely and export them as environment variables (recommended for
+# secrets — see README.md). All placeholders below are FAKE.
+#
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# DO NOT commit terraform.tfvars if it contains your real API key / password.
+# ---------------------------------------------------------------------------
+
+# ----- Authentication ------------------------------------------------------
+# PREFERRED: leave these commented out and use environment variables instead:
+#   export PANOS_HOSTNAME="fw01.example.com"
+#   export PANOS_API_KEY="CHANGE_ME"          # preferred auth
+# OR username/password auth:
+#   export PANOS_USERNAME="tofu-api"
+#   export PANOS_PASSWORD="CHANGE_ME"
+#
+# If you must put them in a file, here is the shape (values are FAKE):
+# panos_hostname = "fw01.example.com"
+
+# PREFERRED auth — API key. Never paste a real key here; use CHANGE_ME and
+# supply the real value via the PANOS_API_KEY environment variable.
+# panos_api_key = "CHANGE_ME"
+
+# ALTERNATIVE auth — username/password (used only if no API key is set).
+# Leave these commented out unless you are NOT using an API key.
+# panos_username = "tofu-api"
+# panos_password = "CHANGE_ME"
+
+# Skip TLS verification — set true ONLY in a lab with a self-signed cert.
+# Leave commented to fall back to the PANOS_SKIP_VERIFY_CERTIFICATE env var.
+# panos_skip_verify_certificate = false
+
+# ----- Placement -----------------------------------------------------------
+# Virtual System on a standalone firewall (most have a single "vsys1").
+vsys = "vsys1"
+
+# ----- Zone names ----------------------------------------------------------
+trust_zone   = "trust"
+untrust_zone = "untrust"
+dmz_zone     = "dmz"
+
+# ----- Address objects (documentation IP ranges — replace with yours) ------
+# Internal/trusted subnet (source of outbound source-NAT).
+internal_subnet = "192.0.2.0/24"
+
+# Single trusted admin workstation (/32).
+admin_host = "192.0.2.10/32"
+
+# DMZ web server private IP (/32) — target of inbound destination-NAT.
+dmz_web_host = "198.51.100.10/32"
+
+# Public IP (/32) that inbound destination-NAT matches.
+public_service_ip = "203.0.113.10/32"
+
+# ----- Service (port) objects ----------------------------------------------
+custom_tcp_port = 8443
+custom_udp_port = 51820
+
+# ----- Egress / NAT --------------------------------------------------------
+# Untrust-side egress interface for outbound source-NAT (dynamic-ip-and-port).
+egress_interface = "ethernet1/1"

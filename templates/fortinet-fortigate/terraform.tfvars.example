@@ -1,0 +1,56 @@
+# ---------------------------------------------------------------------------
+# terraform.tfvars.example
+# ---------------------------------------------------------------------------
+# Copy this file to terraform.tfvars and edit the values, OR leave the auth
+# values out entirely and export them as environment variables (recommended
+# for the REST API token — see README.md). All placeholders below are FAKE.
+#
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# DO NOT commit terraform.tfvars if it contains your real API token.
+# ---------------------------------------------------------------------------
+
+# ----- Authentication ------------------------------------------------------
+# PREFERRED: leave these commented out and use environment variables instead:
+#   export FORTIOS_ACCESS_HOSTNAME="fw01.example.com"
+#   export FORTIOS_ACCESS_TOKEN="..."          # the secret REST API token
+#   export FORTIOS_INSECURE="false"            # "true" only for a self-signed lab
+#
+# If you must put non-secret values in a file, here is the shape (FAKE values):
+fortios_hostname = "fw01.example.com"
+
+# Never paste a real token here. Use CHANGE_ME and supply the real token via the
+# FORTIOS_ACCESS_TOKEN environment variable above.
+fortios_token = "CHANGE_ME"
+
+# Skip TLS verification — set true ONLY as a last resort for a FortiGate that
+# still has its factory self-signed cert. Leave commented to fall back to the
+# FORTIOS_INSECURE env var (the variable defaults to null, enabling that fallback).
+# fortios_insecure = false
+
+# VDOM to manage. Single-VDOM devices use "root".
+fortios_vdom = "root"
+
+# ----- Interface names -----------------------------------------------------
+# Use the FortiGate *system* interface names (must already exist on the device).
+wan_interface = "wan1"
+lan_interface = "port2"
+dmz_interface = "port3"
+
+# ----- Address objects -----------------------------------------------------
+# Documentation-range placeholders (RFC 5737). Replace with your real values.
+lan_subnet  = "192.0.2.0/24"
+dmz_host_ip = "198.51.100.10"
+
+# ----- VIP (destination NAT / port forward) --------------------------------
+# vip_external_port is BOTH the VIP's external listening port and the published
+# port the inbound WAN->DMZ policy matches (FortiOS matches the policy service
+# against the original pre-NAT destination port), so there is no separate app port.
+vip_external_ip   = "203.0.113.10"   # public IP clients hit
+vip_external_port = 443              # external listening + published (pre-NAT) port
+vip_mapped_ip     = "198.51.100.10"  # internal server IP
+vip_mapped_port   = 8443             # internal server port
+
+# ----- Static route --------------------------------------------------------
+static_route_dst     = "203.0.113.0/24"
+static_route_gateway = "192.0.2.1"
