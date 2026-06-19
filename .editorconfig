@@ -1,0 +1,27 @@
+# EditorConfig helps keep a consistent coding style across editors and IDEs.
+# Docs: https://editorconfig.org
+root = true
+
+# Sensible defaults for every file in the repo.
+[*]
+charset                  = utf-8
+end_of_line              = lf
+insert_final_newline     = true
+trim_trailing_whitespace = true
+indent_style             = space
+indent_size              = 2
+
+# OpenTofu / Terraform / HCL configuration files.
+[*.{tf,hcl}]
+indent_style             = space
+indent_size              = 2
+
+# Markdown documentation.
+[*.md]
+indent_style = space
+indent_size  = 2
+
+# YAML files (CI configs, etc.).
+[*.{yml,yaml}]
+indent_style = space
+indent_size  = 2

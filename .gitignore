@@ -1,0 +1,43 @@
+# ---------------------------------------------------------------------------
+# OpenTofu / Terraform .gitignore
+#
+# This repo is a collection of REUSABLE TEMPLATES. We deliberately ignore
+# anything that contains real values, secrets, or local state so it can never
+# be committed by accident.
+# ---------------------------------------------------------------------------
+
+# Local provider plugins, modules, and working files downloaded by `tofu init`.
+.terraform/
+
+# State files. These can contain secrets in PLAINTEXT — never commit them.
+*.tfstate
+*.tfstate.*
+
+# Crash logs written when the CLI panics.
+crash.log
+crash.*.log
+
+# Variable files almost always hold real values / credentials.
+# We ignore every *.tfvars and *.tfvars.json...
+*.tfvars
+*.tfvars.json
+# ...but keep the SAFE, placeholder-only examples that ship with each template.
+!*.tfvars.example
+!example.tfvars
+!example.tfvars.json
+
+# CLI override files used for local-only experiments; never meant to be shared.
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Dependency lock file.
+# NOTE: END USERS of a derived repo SHOULD commit their own .terraform.lock.hcl
+# for reproducible provider versions. It is ignored HERE only because this is a
+# TEMPLATE repo and we do not want to pin lock files for downstream consumers.
+.terraform.lock.hcl
+
+# Certificates and private keys must never be committed.
+*.pem
+*.key
